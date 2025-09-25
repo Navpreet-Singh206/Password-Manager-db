@@ -26,17 +26,12 @@ await client.connect();
   const collection = db.collection('passwords');
 const findResult = await collection.find({}).toArray();
 console.log('Found documents =>', findResult);
-  res.send  (findResult)
+  res.send(findResult)//send also send json but if pass array/object.
 })
 
 //save the docs to db
 app.post('/', async (req, res) => {
 let passwords = req.body;
-
-if(passwords._id){
-  delete passwords._id;
-}
-
 
 await client.connect();
   console.log('Connected successfully to server');
@@ -57,7 +52,7 @@ const findResult = await collection.deleteOne({id});
 console.log('Found documents =>', findResult);
   res.send({success:"true",result:findResult});
 })
-
+//spread operator:expands the array or string into seperate elements
 
 app.put('/', async (req, res) => {
   try {
@@ -69,13 +64,13 @@ app.put('/', async (req, res) => {
     await collection.updateOne(
       { _id: new ObjectId(_id) },
       { $set: updates },
-      { upsert: false }
+      { upsert: false }//dont make new doc if id does not matched
     );
 
     // Fetch the updated doc
     const updatedDoc = await collection.findOne({ _id: new ObjectId(_id) });
 
-    // Send only safe fields
+   
     res.json({
       id: updatedDoc._id.toString(),
       site: updatedDoc.site,

@@ -61,12 +61,12 @@ const Manager = () => {
 
  const editor = (id) => {
   const item = passBlock.find(p => p.id === id);
-  if (!item) return;
+ 
 
-  // Prefill form with existing values
+  
   setPasswords({
     _id: item._id,   // Keep MongoDB _id
-    id: item.id,     // Keep your local uuid
+    id: item.id,    
     site: item.site,
     firstName: item.firstName,
     lastName: item.lastName,
@@ -138,8 +138,8 @@ setPassBlock(req);
   }
 
   const handleSave = async() => {
-    //resolving issue of saving empty object
-if(passwords.site === ""&&passwords.firstName === ""&&passwords.lastName === ""&&passwords.password === ""){
+    
+if(passwords.site === ""||passwords.firstName === ""||passwords.lastName === ""||passwords.password === ""){
  toast.error('Fill the inputs!', {
       position: "top-right",
       autoClose: 1000,
@@ -164,7 +164,7 @@ if(passwords.site === ""&&passwords.firstName === ""&&passwords.lastName === ""&
 
 //    });
 if (passwords._id) {
-    // ✅ Existing item → Update
+    //  Existing item - Update
     await fetch("http://localhost:3000/", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -178,7 +178,7 @@ if (passwords._id) {
      const res = await fetch("http://localhost:3000/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({...passwords,id :passwords.id})
+      body: JSON.stringify(passwords)
     });
    const data = await res.json();
 
